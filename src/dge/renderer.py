@@ -1,21 +1,26 @@
-import numpy as np
-from dge import logger
 from datetime import datetime
+import numpy as np
 import curses
+
+from dge.game_loggers import GameLogger
 
 
 class Renderer:
-    def __init__(self, width: int = 10, height: int = 10) -> None:
-        self.window = curses.initscr()
-        curses.noecho()
 
+    def __init__(
+        self, width: int = 10, height: int = 10, logger: GameLogger = None
+    ) -> None:
         self.width: int = width
         self.height: int = height
         self.log_len = 5
         self.render_buffer = [
             [[] for _ in range(self.width)] for _ in range(self.height)
         ]
+        self.logger = logger
 
+    def init(self):
+        self.window = curses.initscr()
+        curses.noecho()
         self.start_time = datetime.now()
 
     def render(self, sprite: str, coords: np.ndarray):
@@ -27,9 +32,9 @@ class Renderer:
         ]
 
     def draw_logs(self):
-
-        for i, message in enumerate(logger.log_stack):
-            self.window.addstr(self.width + i + 1, 0, message)
+        if self.logger:
+            for i, message in enumerate(self.logger.log_stack):
+                self.window.addstr(self.width + i + 1, 0, message)
 
     def draw_board(self):
         for x in range(len(self.render_buffer)):
@@ -41,8 +46,12 @@ class Renderer:
         self.clean_render_buffer()
 
     def draw_time(self):
+        log_buffer = 0
+        if self.logger:
+            log_buffer = len(self.logger.log_stack)
+
         self.window.addstr(
-            self.width + len(logger.log_stack) + 1,
+            self.width + log_buffer + 1,
             0,
             str(datetime.now() - self.start_time),
         )

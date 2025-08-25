@@ -1,5 +1,11 @@
-from .ecs import ECS  # noqa: F401
-from .entity import Entity, Signature, EntityManager  # noqa: F401
-from .system import System, SystemManager  # noqa: F401
-from .component import ComponentType  # noqa: F401
-from .utils.constants import MAX_COMPONENTS, MAX_ENTITIES  # noqa: F401
+import numpy as np
+from bitarray import bitarray
+
+Entity = np.uint32
+Signature = bitarray
+ComponentType = np.uint32
+
+from dge.ecs.ecs import ECS  # noqa: F401,E402
+from dge.ecs.entity import EntityManager  # noqa: F401,E402
+from dge.ecs.component import ComponentManager  # noqa: F401,E402
+from dge.ecs.system import System, SystemManager  # noqa: F401,E402

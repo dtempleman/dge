@@ -1,19 +1,22 @@
-from . import ecs
+COMPONENT_REGISTRY = {}
 
 
 def register_component():
 
     def decorate(cls):
-        ecs.register_component(cls)
+        COMPONENT_REGISTRY[cls.__name__] = cls
         return cls
 
     return decorate
 
 
+SYSTEMS_REGISTRY = {}
+
+
 def register_system():
 
     def decorate(cls):
-        ecs.register_system(cls)
+        SYSTEMS_REGISTRY[cls.__name__] = cls
         return cls
 
     return decorate

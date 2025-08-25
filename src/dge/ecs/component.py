@@ -1,8 +1,5 @@
-from .entity import Entity
+from dge.ecs import Entity, ComponentType
 from typing import List, Dict
-import numpy as np
-
-ComponentType = np.uint32
 
 
 class ComponentArray:
