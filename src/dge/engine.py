@@ -53,7 +53,8 @@ class DGEngine:
             if not self.debug:
                 self.renderer.draw()
             time.sleep(1)
-        except Exception:
+        except Exception as e:
+            logger.log(e, log_level="ERROR")
             self.stop()
 
     def start(self):
