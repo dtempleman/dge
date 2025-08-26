@@ -18,14 +18,15 @@ class DGEngine:
             cls._instance = super().__new__(cls)
         return cls._instance
 
-    def __init__(self):
+    def __init__(self, debug=False):
         self.state = GameState()
-
+        self.debug = debug
         self.ecs = ECS()
         self._init_ecs()
 
-        self.renderer = Renderer(logger=logger)
-        self._init_renderer()
+        if not self.debug:
+            self.renderer = Renderer(logger=logger)
+            self._init_renderer()
 
     def _register_components(self):
         for component in registry.COMPONENT_REGISTRY:
@@ -46,10 +47,11 @@ class DGEngine:
         try:
             for system in self.ecs.system_manager.systems.values():
                 system.update(delta)
-                if issubclass(type(system), RenderSystem):
-                    system.render(self.renderer)
-
-            self.renderer.draw()
+                if not self.debug:
+                    if issubclass(type(system), RenderSystem):
+                        system.render(self.renderer)
+            if not self.debug:
+                self.renderer.draw()
             time.sleep(1)
         except Exception:
             self.stop()
@@ -59,7 +61,8 @@ class DGEngine:
 
     def stop(self):
         self.state.running = False
-        self.renderer.teardown()
+        if not self.debug:
+            self.renderer.teardown()
 
     def pause(self):
         self.state.running = False
