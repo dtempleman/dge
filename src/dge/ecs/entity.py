@@ -27,9 +27,9 @@ class EntityManager:
         if entity > MAX_ENTITIES:
             raise ValueError
 
-    def _update_signature(self, entity: Entity, component: object, on: bool = True):
+    def _update_signature(self, entity: Entity, component: type, on: bool = True):
         signature = self.get_signature(entity)
-        component_type = self.cm.get_component_type(type(component))
+        component_type = self.cm.get_component_type(component)
         signature[int(component_type)] = on
         self.set_signature(entity, signature)
 
@@ -38,11 +38,11 @@ class EntityManager:
 
     def add_component(self, entity: Entity, component: object):
         self.cm.add_component(entity, component)
-        self._update_signature(entity, component)
+        self._update_signature(entity, type(component))
 
-    def remove_component(self, entity: Entity, component: type):
-        self.cm.remove_component(entity, component)
-        self._update_signature(entity, component)
+    def remove_component(self, entity: Entity, component: object):
+        self.cm.remove_component(entity, type(component))
+        self._update_signature(entity, type(component), on=False)
 
     def get_component(self, entity: Entity, component: type) -> object:
         return self.cm.get_component_array(component).get_data(entity)

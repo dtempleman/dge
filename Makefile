@@ -34,3 +34,6 @@ clean:
 
 demo:
 	@$(POETRY) run python demos/man_v_bear_sim.py
+
+test:
+	@$(POETRY) run pytest tests/

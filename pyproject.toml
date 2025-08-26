@@ -12,7 +12,8 @@ dependencies = [
     "numpy (>=2.2.3,<3.0.0)",
     "pandas (>=2.3.0,<3.0.0)",
     "matplotlib (>=3.10.3,<4.0.0)",
-    "bitarray (>=3.6.1,<4.0.0)"
+    "bitarray (>=3.6.1,<4.0.0)",
+    "pytest (>=8.4.1,<9.0.0)"
 ]
 
 [tool.poetry]
