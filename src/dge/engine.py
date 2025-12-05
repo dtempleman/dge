@@ -1,8 +1,6 @@
-from dge import registry, Renderer, logger
+from dge import registry, logger, DGWindow, DGEvent, DGClock
 from dge.ecs import ECS
 from dge.systems.render import RenderSystem
-
-import time
 
 
 class GameState:
@@ -18,15 +16,16 @@ class DGEngine:
             cls._instance = super().__new__(cls)
         return cls._instance
 
-    def __init__(self, debug=False):
+    def __init__(self, window_width=512, window_height=512, fps=60, debug=False):
         self.state = GameState()
         self.debug = debug
         self.ecs = ECS()
         self._init_ecs()
 
-        if not self.debug:
-            self.renderer = Renderer(logger=logger)
-            self._init_renderer()
+        self.clock = DGClock(fps=fps)
+        self.event = DGEvent()
+
+        self.window = DGWindow(width=window_width, height=window_height)
 
     def _register_components(self):
         for component in registry.COMPONENT_REGISTRY:
@@ -40,30 +39,29 @@ class DGEngine:
         self._register_components()
         self._register_systems()
 
-    def _init_renderer(self):
-        self.renderer.init()
-
     def update(self, delta):
         try:
             for system in self.ecs.system_manager.systems.values():
                 system.update(delta)
-                if not self.debug:
-                    if issubclass(type(system), RenderSystem):
-                        system.render(self.renderer)
-            if not self.debug:
-                self.renderer.draw()
-            time.sleep(1)
+            # time.sleep(1)
         except Exception as e:
-            logger.log(e, log_level="ERROR")
+            logger.log(str(e), log_level="ERROR")
             self.stop()
+
+    def render(self):
+        if not self.debug:
+            self.window.clear()
+            for system in self.ecs.system_manager.systems.values():
+                if issubclass(type(system), RenderSystem):
+                    system.render(self.window.game_canvus)
+            self.window.update()
 
     def start(self):
         self.state.running = True
 
     def stop(self):
         self.state.running = False
-        if not self.debug:
-            self.renderer.teardown()
+        self.window.stop()
 
     def pause(self):
         self.state.running = False
@@ -72,12 +70,12 @@ class DGEngine:
         return True
 
     def run(self):
-        delta = 0.0
         while self.state.running:
-            start = time.time()
-            self.update(delta)
+            self.event.check()
+            self.update(self.clock.delta)
+            self.render()
             self.ecs.flush_destroy_buffer()
-            end = time.time()
-            delta = end - start
+            self.clock.tick()
+
             if self.win_con():
                 self.stop()
