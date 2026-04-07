@@ -16,13 +16,8 @@ class DGWindow:
 
         self.background = []
 
-        self.game_canvus = DGCanvus(self.width, int(self.height * 0.7), 0, 0)
-        self.log_canvus = DGCanvus(
-            self.width, int(self.height * 0.3), 0, int(self.height * 0.7), fill="blue"
-        )
-
+        self.game_canvus = DGCanvus(self.width, self.height, 0, 0)
         self.add_canvus(self.game_canvus)
-        self.add_canvus(self.log_canvus)
 
     def add_canvus(self, canvus: DGCanvus):
         self.background.append(canvus)

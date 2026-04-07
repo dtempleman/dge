@@ -13,11 +13,24 @@ class Sprite:
 @register_component()
 @dataclass
 class RigidBody:
-    velocity: np.ndarray = field(default_factory=lambda: np.array([0, 0, 0]))
-    acceleration: np.ndarray = field(default_factory=lambda: np.array([1, 0, 0]))
+    velocity: np.ndarray = field(
+        default_factory=lambda: np.array([0, 0, 0], dtype=float)
+    )
 
 
 @register_component()
 @dataclass
 class Transform:
-    position: np.ndarray = field(default_factory=lambda: np.array([0, 0, 0]))
+    position: np.ndarray = field(
+        default_factory=lambda: np.array([0, 0, 0], dtype=float)
+    )
+    rotation: np.ndarray = field(
+        default_factory=lambda: np.array([0, 0, 0], dtype=float)
+    )
+
+
+@register_component()
+@dataclass
+class CircleCollider:
+    radius: float = 1
+    centre: np.ndarray = field(default_factory=lambda: np.array([0, 0, 0], dtype=float))

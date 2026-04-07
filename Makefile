@@ -33,7 +33,7 @@ clean:
 	@echo "Cleaned virtual environment"
 
 demo:
-	@$(POETRY) run python demos/man_v_bear_sim.py
+	@$(POETRY) run python demos/hoki.py
 
 test:
 	@$(POETRY) run pytest tests/
